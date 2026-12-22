@@ -32,3 +32,4 @@ The frontend runs on Vite and uses `VITE_API_URL` for the backend URL.
 
 ## Deployment
 Deploy `backend` to Render/Railway and `frontend` to Vercel/Netlify. Set the environment variables shown in the example files.
+Deploy update.
