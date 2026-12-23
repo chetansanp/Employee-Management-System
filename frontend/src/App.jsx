@@ -20,8 +20,11 @@ export default function App() {
       const { data } = await axios.get(`${API}/employees`);
       setEmployees(data);
       setError("");
-    } catch {
-      setError("Could not connect to the backend. Check your API URL.");
+    } catch (err) {
+      const message = err.response?.data?.message;
+      setError(message === "Database connection failed"
+        ? "The API is reachable, but it cannot connect to MongoDB. Check MONGODB_URI and Atlas network access in Render."
+        : message || "Could not reach the API. Check the backend URL and service status.");
     } finally {
       setLoading(false);
     }
