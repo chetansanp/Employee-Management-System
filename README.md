@@ -31,5 +31,13 @@ npm run dev
 The frontend runs on Vite and uses `VITE_API_URL` for the backend URL.
 
 ## Deployment
-Deploy `backend` to Render/Railway and `frontend` to Vercel/Netlify. Set the environment variables shown in the example files.
-Deploy update.
+
+This repository includes a Render Blueprint for the API and frontend:
+
+1. In Render, create a new Blueprint and select this repository.
+2. Set `MONGODB_URI` to your MongoDB Atlas connection string when prompted.
+3. Deploy the Blueprint. Render will build both services and pass the API and frontend URLs between them.
+
+The API health endpoint is `/api/health`. The frontend reads `VITE_API_URL` as the backend origin and adds `/api` automatically. Example local environment files are in `backend/.env.example` and `frontend/.env.example`.
+
+Employee records are stored in MongoDB, so the API needs a reachable MongoDB Atlas database before the app can load or save records.
